@@ -345,10 +345,10 @@ def test_ckpt_every_steps_is_none(dataloader, is_iterable):
     )
     if is_iterable:
         assert scheduler.epoch_len is None
-        assert scheduler.ckpt_every_steps is 10 // 2
+        assert scheduler.ckpt_every_steps == 10 // 2
     else:
-        assert scheduler.epoch_len is 10
-        assert scheduler.ckpt_every_steps is 10
+        assert scheduler.epoch_len == 10
+        assert scheduler.ckpt_every_steps == 10
 
 
 def test_iterable_dataloader():
